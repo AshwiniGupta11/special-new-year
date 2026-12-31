@@ -22,7 +22,7 @@
     const m = Math.floor((s % 3600) / 60);
     const sec = s % 60;
     const p = (n) => String(n).padStart(2, '0');
-    return h > 0 ? `h:{p(m)}:p(sec)`:`{p(m)}:${p(sec)}`;
+    return h > 0 ? `${h}:${p(m)}:${p(sec)}`:`${p(m)}:${p(sec)}`;
   };
 
   /* ---------------- sound ---------------- */
@@ -237,9 +237,9 @@
     const x = s.getContext('2d');
     const grad = x.createRadialGradient(32, 32, 0, 32, 32, 32);
     grad.addColorStop(0, `rgba(255,255,255,1)`);
-    grad.addColorStop(0.18, `rgba(r,{g},${b},.95)`);
-    grad.addColorStop(0.45, `rgba(r,{g},${b},.28)`);
-    grad.addColorStop(1, `rgba(r,{g},${b},0)`);
+    grad.addColorStop(0.18, `rgba(${r},${g},${b},.95)`);
+    grad.addColorStop(0.45, `rgba(${r},${g},${b},.28)`);
+    grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
     x.fillStyle = grad;
     x.fillRect(0, 0, 64, 64);
     return s;
@@ -623,7 +623,7 @@
       '<span class="sw"><span class="ring"></span><span class="ring r2"></span>' +
       '<span class="orb"><i></i><i></i><i></i></span>' +
       '<svg class="spark" viewBox="0 0 24 24"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg>' +
-      `<svg class="sheart" viewBox="0 0 24 24"><path d="HEART"/></svg></span><spanclass="lbl">{m.lbl}</span>`;
+      `<svg class="sheart" viewBox="0 0 24 24"><path d="${HEART}"/></svg></span><spanclass="lbl">${m.lbl}</span>`;
     field.appendChild(b);
   });
   const starBtns = $$('.star');
@@ -650,7 +650,7 @@
     $('#memChapter').textContent = `chapter ${m.ch + 1} · ${chapters[m.ch].name}`;
     $('#memTitle').textContent = m.title;
     $('#memText').textContent = m.text;
-    ('#memCount').textContent=`{i + 1} of ${memories.length}`;
+    $('#memCount').textContent=`${i + 1} of ${memories.length}`;
     $('#memNext').textContent = i === memories.length - 1 ? 'and the story goes on ♥' : 'next memory ➝';
   }
 
@@ -728,8 +728,8 @@
     const y = (1 - t) * (1 - t) * 4 + 2 * (1 - t) * t * 46 + t * t * 4;
     const el = document.createElement('div');
     el.className = 'hang';
-    el.style.cssText = `left:t*100%;top:{y - 1}px;--len:h.lenpx;--sw:{h.sw}s;--sd:${-i * 0.7}s`;
-    el.innerHTML = `<button class="hb" aria-label="heart i+1"><svgviewBox="002424"><pathclass="h-fill"d="{HEART}"/><ellipse class="h-shine" cx="7.6" cy="8.8" rx="2.1" ry="1.2" transform="rotate(-38 7.6 8.8)"/></svg></button>`;
+    el.style.cssText = `left:${t*100}%;top:${y - 1}px;--len:${h.len}px;--sw:${h.sw}s;--sd:${-i * 0.7}s`;
+    el.innerHTML = `<button class="hb" aria-label="heart ${i+1}"><svgviewBox="002424"><pathclass="h-fill"d="${HEART}"/><ellipse class="h-shine" cx="7.6" cy="8.8" rx="2.1" ry="1.2" transform="rotate(-38 7.6 8.8)"/></svg></button>`;
     garland.appendChild(el);
     return el;
   });
@@ -770,7 +770,7 @@
     n.className = 'note in';
     n.id = 'note';
     n.style.setProperty('--tilt', `${(Math.random() * 4 - 2).toFixed(1)}deg`);
-    n.innerHTML = `<span class="tape"></span><p class="note-num hand">num</p><pclass="note-text">{html}</p>`;
+    n.innerHTML = `<span class="tape"></span><p class="note-num hand">${num}</p><pclass="note-text">${html}</p>`;
     $('#noteWrap').appendChild(n);
   }
 
