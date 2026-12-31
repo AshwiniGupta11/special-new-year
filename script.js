@@ -646,7 +646,7 @@
 
   function fillMemory(i) {
     const m = memories[i];
-    $('#memImg').src = m.img;
+    $('#memImg').removeAttribute('src'); $('#memImg').src = m.img;
     $('#memChapter').textContent = `chapter ${m.ch + 1} · ${chapters[m.ch].name}`;
     $('#memTitle').textContent = m.title;
     $('#memText').textContent = m.text;
@@ -729,7 +729,7 @@
     const el = document.createElement('div');
     el.className = 'hang';
     el.style.cssText = `left:${t*100}%;top:${y - 1}px;--len:${h.len}px;--sw:${h.sw}s;--sd:${-i * 0.7}s`;
-    el.innerHTML = `<button class="hb" aria-label="heart ${i+1}"><svg viewBox="002424"><path class="h-fill"d="${HEART}"/><ellipse class="h-shine" cx="7.6" cy="8.8" rx="2.1" ry="1.2" transform="rotate(-38 7.6 8.8)"/></svg></button>`;
+    el.innerHTML = `<button class="hb" aria-label="heart ${i+1}"><svg viewBox="0 0 24 24"><path class="h-fill"d="${HEART}"/><ellipse class="h-shine" cx="7.6" cy="8.8" rx="2.1" ry="1.2" transform="rotate(-38 7.6 8.8)"/></svg></button>`;
     garland.appendChild(el);
     return el;
   });
