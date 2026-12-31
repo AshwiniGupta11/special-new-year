@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1030">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>For Juhi ❤️</title>
+  <meta property="og:title" content="For Juhi ❤️">
+  <meta property="og:description" content="Find a quiet corner. Volume up.">
+  <meta name="description" content="Find a quiet corner. Volume up.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky sky-night"></div>
+  <div class="sky sky-dawn"></div>
+  <canvas id="sky"></canvas>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff9fb8"/>
+        <stop offset=".55" stop-color="#e8557f"/>
+        <stop offset="1" stop-color="#c0305c"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div id="pill" class="pill hidden"></div>
+
+  <div id="moon" class="moon" aria-label="the moon">
+    <svg class="moon-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"></circle></svg>
+  </div>
+  <div id="moonHint" class="moon-hint">psst… hold the moon</div>
+
+  <!-- 0 · envelope -->
+  <section class="scene active" id="s-envelope">
+    <div class="inner">
+      <p class="hand big rise" style="--d:.3s">For Juhi <span class="heart-red">❤</span></p>
+      <p class="serif soft rise" style="--d:.9s">from your Ashwini</p>
+      <button id="envelope" class="envelope rise" style="--d:1.5s" aria-label="open the envelope">
+        <span class="env-back"></span>
+        <span class="env-letter"><span class="hand">2027</span><i>♥</i></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal">J</span>
+      </button>
+      <p class="serif small soft rise" style="--d:2.2s">Find a quiet corner, turn your volume up 🎧<br>then tap the seal</p>
+    </div>
+  </section>
+
+  <!-- 1 · before the year ends -->
+  <section class="scene" id="s-intro">
+    <div class="inner">
+      <p class="serif lead rise" style="--d:.4s">Hi, my love.</p>
+      <p class="serif lead rise" style="--d:1.6s">Before this year ends,<br>I want to show you something.</p>
+      <div id="introClock" class="clock rise" style="--d:3s"></div>
+      <button class="btn rise" style="--d:4.2s" data-go="s-moons">Show me ✨</button>
+    </div>
+  </section>
+
+  <!-- 2 · two cities, one moon -->
+  <section class="scene" id="s-moons">
+    <p class="serif lead moons-title rise" style="--d:.3s">Remember this night?</p>
+    <div class="snaps" id="snaps">
+        <figure class="snap snap-left">
+          <img src="assets/moon-juhi.jpg" alt="Juhi's moon snap">
+          <figcaption><span class="hand">Bareilly</span><small>For my moon ❤️</small></figcaption>
+        </figure>
+        <figure class="snap snap-right">
+          <img src="assets/moon-ashwini.jpg" alt="Ashwini's moon snap">
+          <figcaption><span class="hand">Delhi</span><small>For my moon 🌕</small></figcaption>
+        </figure>
+    </div>
+    <div class="moons-end">
+      <p id="sameMoon" class="serif lead later">Different cities.<br>Same moon.<br><em>Same us.</em></p>
+      <button id="toStars" class="btn later" data-go="s-stars">Our story ➝</button>
+    </div>
+  </section>
+
+  <!-- 3 · our story in four stars -->
+  <section class="scene" id="s-stars">
+    <div class="stars-head">
+      <p class="serif lead rise" style="--d:.3s">Our story, written in stars</p>
+      <p class="serif small soft rise" style="--d:1s">ten memories · tap the brightest one</p>
+    </div>
+    <svg id="constellation" class="constellation" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+    <div id="starField"></div>
+    <button id="toSong" class="btn later stars-next" data-go="s-song">Our song ♪</button>
+  </section>
+
+  <div id="memory" class="memory">
+    <p id="memChapter" class="mem-chapter"></p>
+    <div id="polaroid" class="polaroid">
+      <img id="memImg" alt="">
+      <p id="memTitle" class="serif mem-title"></p>
+      <p id="memText" class="hand mem-text"></p>
+    </div>
+    <div class="mem-nav">
+      <button id="memClose" class="link">back to the stars</button>
+      <button id="memNext" class="btn">next memory ➝</button>
+    </div>
+    <p id="memCount" class="serif small soft"></p>
+  </div>
+
+  <!-- 4 · alfaaz -->
+  <section class="scene" id="s-song">
+    <div class="inner song-inner">
+      <p class="serif small soft rise" style="--d:.2s">♪ our song</p>
+      <p class="lyric rise" style="--d:.8s">“Unki tareef mein kahe kya…<br>alfaaz hi nahi hain.”</p>
+      <p class="serif soft rise" style="--d:2.2s">I don't have the words either.<br>But I tried.</p>
+      <div id="garland" class="garland rise" style="--d:3.2s">
+        <svg class="string" viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0 4 Q150 46 300 4"></path></svg>
+      </div>
+      <div id="noteWrap" class="note-wrap rise" style="--d:3.6s">
+        <div id="note" class="note">
+          <span class="tape"></span>
+          <p class="note-num hand">five little things</p>
+          <p class="note-text">I love about you.<br><span class="note-hint">tap a heart</span></p>
+        </div>
+      </div>
+      <button id="toLetter" class="btn later" data-go="s-letter">I wrote you something ✉</button>
+    </div>
+  </section>
+
+  <!-- 5 · letter -->
+  <section class="scene" id="s-letter">
+    <div class="paper">
+      <div id="letter" class="hand letter"></div>
+      <p class="serif small soft tap-skip" id="tapSkip">tap to read faster</p>
+    </div>
+    <button id="toMidnight" class="btn later letter-next" data-go="s-midnight">One more thing ➝</button>
+  </section>
+
+  <!-- 6 · midnight -->
+  <section class="scene" id="s-midnight">
+    <div id="waitBox" class="inner wait">
+      <p class="serif lead">Stay with me till midnight?</p>
+      <div id="bigClock" class="big-clock"></div>
+      <p class="serif small soft">our first New Year… the first of many</p>
+      <button id="skipWait" class="link">I can't wait ✨</button>
+    </div>
+    <div id="hny" class="hny">
+      <p class="hand huge">Happy New Year,<br>Juhi</p>
+      <p class="serif lead later" id="ours">2027 is ours.</p>
+      <button id="toAsk" class="btn later" data-go="s-ask">One last question…</button>
+    </div>
+  </section>
+
+  <!-- 7 · the question -->
+  <section class="scene" id="s-ask">
+    <div class="inner">
+      <p class="serif lead rise" style="--d:.4s">Juhi,</p>
+      <p class="hand question rise" style="--d:1.4s">Will you spend every New Year with me?</p>
+      <div class="answers rise" style="--d:2.8s">
+        <button id="yes" class="btn btn-yes">Yes ❤️</button>
+        <button id="no" class="btn btn-no">No</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · sunrise -->
+  <section class="scene" id="s-dawn">
+    <div class="inner">
+      <p class="hand big rise" style="--d:.6s">Then it's a promise.</p>
+      <ul class="promises">
+        <li class="rise" style="--d:2s">I'll keep making you laugh,<br><em>the laugh I fell for.</em></li>
+        <li class="rise" style="--d:3.6s">Fewer goodbyes,<br><em>more hellos.</em></li>
+        <li class="rise" style="--d:5.2s">Every New Year,<br><em>by your side.</em></li>
+      </ul>
+      <p class="serif lead rise" style="--d:7s">Happy New Year, meri chaand.</p>
+      <p class="hand sign rise" style="--d:8s">— Ashwini</p>
+      <p class="serif small soft rise" style="--d:8.6s">Delhi ♡ Bareilly · 1 January 2027</p>
+      <div class="end-btns rise" style="--d:9.4s">
+        <button id="replaySong" class="link">play our song ♪</button>
+        <button id="again" class="link">watch again ↺</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="secret" class="secret">
+    <div class="secret-card">
+      <p class="hand secret-text">Kaise karta wo guroor?<br>Uss chaand par daag jo hai…<br><span>par meri chaand par nahi.</span></p>
+      <p class="serif small soft">🌙 you found it</p>
+    </div>
+  </div>
+
+  <audio id="song" src="assets/alfaaz.m4a" preload="auto" playsinline></audio>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
